@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تواصل معنا | مبرمجو المستقبل</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    form {
+      max-width: 500px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      font-family: 'Cairo';
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #5a67d8;
+    }
+    button {
+      background: #5a67d8;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #434190;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">💻 مبرمجو المستقبل</div>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="about.html">عن المنصة</a>
+      <a href="lessons.html">المديولات</a>
+      <a href="contact.html" class="active">تواصل معنا</a>
+    </nav>
+  </header>
+
+  <section class="hero" style="flex-direction: column;">
+    <h1>📩 تواصل معنا</h1>
+    <p>نسعد بسماع آرائكم واقتراحاتكم لتحسين منصتنا التعليمية.</p>
+  </section>
+
+  <section class="features">
+    <form>
+      <label>الاسم الكامل:</label>
+      <input type="text" placeholder="اكتب اسمك هنا" required>
+
+      <label>البريد الإلكتروني:</label>
+      <input type="email" placeholder="example@email.com" required>
+
+      <label>رسالتك:</label>
+      <textarea rows="5" placeholder="اكتب رسالتك هنا..." required></textarea>
+
+      <button type="submit">إرسال</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 منصة مبرمجو المستقبل | جميع الحقوق محفوظة</p>
+  </footer>
+
+</body>
+</html>

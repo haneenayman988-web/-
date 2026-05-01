@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار الموديول 4 - المواقع التعليمية</title>
+<style>
+body { font-family:'Comic Sans MS', Arial, sans-serif; margin:0; padding:0; background:#ffc0cb; color:#333;}
+header { background:#ff66b2; padding:15px 20px; display:flex; justify-content:space-between; align-items:center; color:#fff;}
+header .logo { font-size:1.7em; font-weight:bold;}
+header nav a { color:#fff; margin-left:15px; text-decoration:none; font-weight:bold;}
+.hero { text-align:center; padding:35px 20px; font-size:1.5em; font-weight:bold; color:#fff; background:linear-gradient(135deg,#ff99cc,#ff66b2); border-radius:0 0 50% 50% / 15% 15%; }
+.content { max-width:900px; margin:30px auto; padding:20px;}
+.question-card { background:#ffe6f2; border-radius:15px; padding:20px; margin-bottom:20px; box-shadow:0 4px 8px rgba(0,0,0,0.1);}
+.question-card p { font-size:1.25em; margin-bottom:15px; }
+.option { background: linear-gradient(45deg,#ff99cc,#ff66b2); color:#fff; padding:14px; margin:8px 0; border-radius:12px; font-size:1.1em; border:none; cursor:pointer; transition: all 0.3s ease; display:block; width:100%; text-align:right;}
+.option:hover { transform: scale(1.05);}
+.option.correct { background:#4caf50 !important;}
+.option.wrong { background:#f44336 !important;}
+.badge { display:inline-block; background:gold; padding:10px 18px; margin:5px; border-radius:10px; font-weight:bold; animation:bounce 0.5s;}
+@keyframes bounce {0%{transform:scale(0);}50%{transform:scale(1.3);}100%{transform:scale(1);}}
+.btn { display:inline-block; padding:12px 25px; margin:10px 5px; background:#ff66b2; color:#fff; font-weight:bold; text-decoration:none; border-radius:15px; transition: all 0.3s;}
+.btn:hover { transform: scale(1.05); filter: brightness(1.2);}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🤖 مبرمجو المستقبل</div>
+<nav>
+<a href="index.html">الرئيسية</a>
+<a href="lessons.html">الموديولات</a>
+<a href="profile.html">ملفي</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>اختبار الموديول 4: المواقع التعليمية للأطفال</h1>
+<p>اختبر معلوماتك عن أفضل المواقع التعليمية وكيفية الاستفادة منها!</p>
+</section>
+
+<section class="content">
+
+<div class="question-card">
+<h2>السؤال 1:</h2>
+<p>ما هو الهدف من المواقع التعليمية للأطفال؟</p>
+<button class="option" onclick="checkAnswer(this,true)">تقديم محتوى برمجي مبسط وتفاعلي لتطوير التفكير الإبداعي والمنطقي</button>
+<button class="option" onclick="checkAnswer(this,false)">رسم ألعاب ثلاثية الأبعاد فقط</button>
+<button class="option" onclick="checkAnswer(this,false)">تصفح الإنترنت بدون محتوى تعليمي</button>
+</div>
+
+<div class="question-card">
+<h2>السؤال 2:</h2>
+<p>أي من المميزات التالية تعبر عن المواقع التعليمية للأطفال؟</p>
+<button class="option" onclick="checkAnswer(this,true)">واجهة سهلة، تدرج في التعليم، تفاعل ممتع، بيئة آمنة، متابعة التقدم</button>
+<button class="option" onclick="checkAnswer(this,false)">تكرار الألعاب فقط بدون تعليم</button>
+<button class="option" onclick="checkAnswer(this,false)">إظهار نصوص طويلة فقط دون تفاعل</button>
+</div>
+
+<div class="question-card">
+<h2>السؤال 3:</h2>
+<p>ما الذي يجب مراعاته عند اختيار موقع تعليمي للطفل؟</p>
+<button class="option" onclick="checkAnswer(this,true)">ملاءمة العمر، وضوح المنهجية، التفاعل، الأمان، تنوع المحتوى</button>
+<button class="option" onclick="checkAnswer(this,false)">شكل الموقع فقط</button>
+<button class="option" onclick="checkAnswer(this,false)">سرعة الإنترنت فقط</button>
+</div>
+
+<div class="question-card">
+<h2>السؤال 4:</h2>
+<p>كيف يمكن للطفل الاستفادة بشكل أفضل من المواقع التعليمية؟</p>
+<button class="option" onclick="checkAnswer(this,true)">متابعة الدروس بالترتيب، الفهم قبل الانتقال، المراجعة والتكرار، تسجيل التقدم، تنمية المهارات الإضافية</button>
+<button class="option" onclick="checkAnswer(this,false)">قراءة الدروس مرة واحدة فقط دون تجربة</button>
+<button class="option" onclick="checkAnswer(this,false)">اعتماد الحفظ فقط دون فهم</button>
+</div>
+
+<div class="question-card">
+<h2>السؤال 5:</h2>
+<p>أي من المواقع التالية موصى بها للأطفال لتعلم البرمجة؟</p>
+<button class="option" onclick="checkAnswer(this,true)">Scratch، Code.org، Tynker</button>
+<button class="option" onclick="checkAnswer(this,false)">Photoshop، Illustrator، Blender</button>
+<button class="option" onclick="checkAnswer(this,false)">YouTube، TikTok، Instagram</button>
+</div>
+
+<div class="question-card">
+<h2>السؤال 6:</h2>
+<p>ما أهمية التدرج التعليمي في المواقع التعليمية للأطفال؟</p>
+<button class="option" onclick="checkAnswer(this,true)">يبدأ بالأساسيات ثم يتدرج تدريجيًا إلى مفاهيم أكثر تعقيدًا</button>
+<button class="option" onclick="checkAnswer(this,false)">يعرض كل المحتوى دفعة واحدة دون ترتيب</button>
+<button class="option" onclick="checkAnswer(this,false)">يعتمد على الصور فقط دون شرح</button>
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+<div id="badgeContainer"></div>
+<a href="lessons.html" class="btn">العودة للموديولات</a>
+</div>
+
+</section>
+
+<script>
+function checkAnswer(btn,correct){
+if(btn.disabled) return;
+if(correct){
+btn.classList.add("correct");
+const badge=document.createElement("span");
+badge.className="badge";
+badge.textContent="Badge الموديول 4";
+document.getElementById("badgeContainer").appendChild(badge);
+}else{
+btn.classList.add("wrong");
+}
+btn.disabled=true;
+}
+</script>
+
+</body>
+</html>

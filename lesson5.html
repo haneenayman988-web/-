@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المديول 5: برمجة الأطفال مع Scratch - مبرمجو المستقبل</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body { font-family:'Arial', sans-serif; background:#f4f8ff; color:#333; margin:0; padding:0; font-size:20px;}
+header { background: linear-gradient(135deg,#6699ff,#3366cc); padding:18px 25px; display:flex; justify-content:space-between; align-items:center; color:#fff; }
+header .logo { font-size:2.2em; font-weight:bold;}
+header nav a { color:#fff; margin-left:18px; text-decoration:none; font-weight:bold; font-size:1.2em;}
+header nav a.active { text-decoration:underline; }
+.hero { text-align:center; padding:60px 20px; font-size:1.8em; font-weight:bold; color:#fff; background:linear-gradient(135deg,#66b3ff,#3399ff); border-radius:0 0 50% 50% / 10% 10%; }
+.hero img { max-width:270px; margin:25px auto; display:block; border-radius:15px; }
+.content { max-width:1000px; margin:35px auto; padding:30px;}
+.content h2 { color:#1a73e8; margin-top:35px; border-bottom:3px solid #66b3ff; padding-bottom:10px; font-size:1.6em;}
+.content p, .content li { font-size:1.3em; line-height:1.8em;}
+.card { background:#e6f0ff; border-radius:18px; padding:28px; margin-bottom:30px; box-shadow:0 5px 15px rgba(0,0,0,0.15);}
+.card img { display:block; margin:25px auto; max-width:240px; border-radius:15px;}
+.btn { display:inline-block; padding:16px 32px; margin:12px 5px; background:#ff66b2; color:#fff; font-weight:bold; text-decoration:none; border-radius:18px; transition: all 0.3s; font-size:1.2em;}
+.btn:hover { background:#ff3385; }
+.dark-mode { background:#121212; color:#f1f1f1; }
+.dark-mode header { background: linear-gradient(135deg,#555,#222);}
+.dark-mode .hero { background: linear-gradient(135deg,#444,#111);}
+.dark-mode .card { background:#1e1e1e; color:#f1f1f1;}
+.dark-mode .btn { background:#bb86fc; color:#000; }
+.info-box { background:#fffceb; border-left:6px solid #ffd24d; padding:14px 18px; border-radius:12px; margin:14px 0; color:#5a4b00; font-size:1.25em;}
+.tip-box { background:#e8fff1; border-left:6px solid #4dd39e; padding:14px 18px; border-radius:12px; margin:14px 0; color:#0b5a3a; font-size:1.25em;}
+.term-box { background:#eef5ff; border-left:6px solid #66b3ff; padding:12px 16px; border-radius:12px; margin:14px 0; color:#0a3a6b; font-size:1.25em;}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">💻 مبرمجو المستقبل</div>
+    <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="lessons.html" class="active">المديولات</a>
+        <a href="profile.html">ملفي</a>
+        <a href="about.html">عن المنصة</a>
+        <span id="darkModeToggle">🌙 Dark Mode</span>
+    </nav>
+</header>
+
+<section class="hero">
+    <img src="images/coding_778538.png" alt="كمبيوتر مع أكواد">
+    <h1>المديول 5: برمجة الأطفال مع Scratch</h1>
+    <p>تعلم كيفية تعليم الأطفال البرمجة بطريقة ممتعة وشيقة عبر برنامج Scratch: صناعة ألعاب، قصص تفاعلية ورسوم متحركة، مع التحكم بالحركات، الشروط، والتكرار بطريقة عملية.</p>
+</section>
+
+<section class="content">
+
+<div class="card">
+<h2>ما هو Scratch؟</h2>
+<p>Scratch هو برنامج لتعليم البرمجة بطريقة مرئية وسهلة للأطفال. يستخدم الأطفال كتل برمجية ملونة لبناء مشاريعهم دون الحاجة لكتابة أكواد نصية. يساعد Scratch على تطوير التفكير المنطقي والإبداعي، مهارات حل المشكلات، وفهم أساسيات البرمجة بطريقة ممتعة.</p>
+<img src="images/school.png" alt="طفل يبرمج">
+<div class="info-box">
+💡 نصيحة: يمكن للأطفال البدء بمشاريع صغيرة مثل تحريك شخصية أو عرض رسالة، ثم الانتقال تدريجياً لمشاريع أكبر مثل ألعاب صغيرة أو قصة تفاعلية.
+</div>
+</div>
+
+<!-- المحتوى الجديد يبدأ هنا -->
+
+<div class="card">
+<h2>مكونات Scratch</h2>
+<ul>
+<li><strong>المنصة (Stage):</strong> مساحة العمل التي تظهر فيها المشاريع وتتم فيها كل التفاعلات والأنشطة.</li>
+<li><strong>الشخصيات (Sprites):</strong> الكائنات أو الشخصيات التي يمكن التحكم فيها وتحريكها داخل المشروع.</li>
+<li><strong>الخلفيات (Backdrops):</strong> البيئة أو المشهد الذي يحدث فيه المشروع. يمكن تغييره لتناسب القصة أو المهمة البرمجية.</li>
+<li><strong>الكتل البرمجية (Blocks):</strong> أوامر برمجية جاهزة يتم ترتيبها لتكوين البرنامج، تشمل أوامر التحكم في الحركة، الصوت، المظهر، البيانات، والتحكم المنطقي.</li>
+<li><strong>القوائم والأدوات:</strong> أدوات لتعديل الشخصيات والخلفيات، وإضافة الأصوات، وإنشاء الحركات.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>المفاهيم البرمجية في Scratch</h2>
+<ul>
+<li><strong>التحكم في الحركة:</strong> تحريك الشخصيات وتغيير اتجاهها وفقًا للأوامر.</li>
+<li><strong>الشروط (Conditionals):</strong> استخدام القرارات داخل البرنامج مثل: إذا حدث شيء معين، قم بتنفيذ أمر محدد.</li>
+<li><strong>الحلقات (Loops):</strong> تكرار الأوامر مرات متعددة لتنفيذ مهام متكررة.</li>
+<li><strong>البيانات والمتغيرات (Variables):</strong> تخزين البيانات التي يمكن تعديلها أثناء تنفيذ المشروع.</li>
+<li><strong>التأثيرات والمظهر:</strong> تغيير لون أو شكل الشخصيات، وإضافة مؤثرات بصرية وصوتية.</li>
+<li><strong>التفاعل مع المستخدم:</strong> إمكانية استجابة المشروع لأحداث معينة مثل الضغط على الأزرار أو تحريك الفأرة.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>أهمية تعلم Scratch للأطفال</h2>
+<ul>
+<li><strong>الفوائد التعليمية:</strong> تطوير مهارات التفكير المنطقي والتحليلي، وتعزيز الإبداع والخيال، تعلم مهارات حل المشكلات بطريقة ممتعة.</li>
+<li><strong>الفوائد البرمجية:</strong> تمهيد الطريق لتعلم لغات برمجة نصية لاحقًا، فهم تنظيم الأوامر، تدريب الأطفال على التجربة والخطأ.</li>
+<li><strong>الفوائد العامة:</strong> تحسين التركيز والانتباه للتفاصيل، تدريب الأطفال على العمل المستقل واتخاذ القرارات، تنمية مهارات التعاون.</li>
+</ul>
+</div>
+
+<!-- المحتوى الجديد ينتهي هنا -->
+
+<div class="card">
+<h2>مكونات المشروع في Scratch</h2>
+<ul>
+<li><strong>الشخصيات (Sprites):</strong> الشخصيات أو العناصر التي تتحرك وتتفاعل داخل المشروع.</li>
+<li><strong>الخلفيات (Backgrounds):</strong> البيئة التي تدور فيها اللعبة أو القصة، يمكن التنقل بين مشاهد مختلفة.</li>
+<li><strong>الأوامر (Blocks):</strong> كتل برمجية تحدد ما ستفعله الشخصيات، مثل الحركة، الصوت، التفاعل.</li>
+<li><strong>الحلقات (Loops):</strong> لتكرار الأوامر عدة مرات تلقائياً.</li>
+<li><strong>الشروط (If):</strong> لاتخاذ قرارات حسب أحداث اللعبة أو تفاعل اللاعب.</li>
+<li><strong>المتغيرات (Variables):</strong> لتخزين معلومات مؤقتة مثل النقاط أو عدد النجوم.</li>
+<li><strong>الأحداث (Events):</strong> لتحديد متى تبدأ الأوامر، مثل الضغط على علم أخضر أو عند النقر على شخصية.</li>
+<li><strong>الأصوات والمؤثرات:</strong> لإضافة جو ممتع وتجربة تفاعلية.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>خطوات إنشاء مشروع Scratch</h2>
+<ol>
+<li>افتح Scratch على جهازك أو من الموقع الرسمي.</li>
+<li>اختر شخصية (Sprite) وأضف خلفية مناسبة.</li>
+<li>ابدأ بسحب الكتل البرمجية وتركيبها لتحقيق الأوامر المطلوبة.</li>
+<li>استخدم الحلقات لتكرار الأوامر بسهولة، مثل تحريك الشخصية عدة خطوات.</li>
+<li>أضف الشروط لجعل المشروع تفاعليًا ويستجيب لتصرفات اللاعب.</li>
+<li>استعمل المتغيرات لتخزين النقاط، الحياة، أو أي بيانات مهمة.</li>
+<li>حدد الأحداث لبدء تنفيذ الأوامر في الوقت الصحيح.</li>
+<li>اختبر مشروعك عدة مرات للتأكد من سيره بشكل صحيح.</li>
+<li>شارك مشروعك مع الآخرين للحصول على تعليقات وتحسينه.</li>
+</ol>
+</div>
+
+<div class="card">
+<h2>أفكار مشاريع ممتعة للأطفال</h2>
+<ul>
+<li>لعبة جمع النجوم: الشخصية تجمع النجوم على الطريق وتتفادى العقبات.</li>
+<li>قصة تفاعلية: الشخصيات تتخذ قرارات حسب اختيارات اللاعب.</li>
+<li>سباق سيارات: استخدام الحلقات لتحريك السيارات والشروط للفوز.</li>
+<li>رسوم متحركة قصيرة: استخدام الحلقات لتكرار الرسوم وإضافة مؤثرات.</li>
+<li>لعبة تعلم الألوان أو الأرقام: نشاط ممتع للمبتدئين.</li>
+<li>لعبة حساب النقاط: استخدام المتغيرات لتخزين النقاط وإظهارها على الشاشة.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>مصادر للتعلم والتجربة</h2>
+<ul>
+<li><a href="https://scratch.mit.edu/projects/editor/" target="_blank">Scratch – إنشاء مشاريع تفاعلية</a></li>
+<li><a href="https://studio.code.org/courses" target="_blank">Code.org – تمارين المشاريع للأطفال</a></li>
+<li><a href="https://www.youtube.com/c/ScratchTeam" target="_blank">قناة Scratch الرسمية على يوتيوب</a></li>
+</ul>
+<div class="tip-box">
+📌 نصيحة: شاهد فيديوهات تعليمية قصيرة قبل البدء لتفهم واجهة البرنامج والكتل البرمجية.
+</div>
+</div>
+
+<div class="card">
+<h2>فيديو تعليمي</h2>
+<div style="text-align:center;">
+<iframe width="360" height="240" src="https://www.youtube.com/embed/4ZbPj6p3pAA" title="فيديو Scratch للأطفال" frameborder="0" allowfullscreen></iframe>
+</div>
+</div>
+
+<div class="card">
+<h2>مصطلح اليوم • معلومة سريعة</h2>
+<div class="term-box">
+<strong>🔍 مصطلح:</strong> الكتل البرمجية (Blocks) — عناصر تستخدم في Scratch لبناء أوامر بطريقة مرئية.<br>
+<

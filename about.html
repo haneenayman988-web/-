@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عن منصة مبرمجو المستقبل</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🤖 مبرمجو المستقبل</div>
+    <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="lessons.html">المديولات</a>
+        <a href="profile.html">ملفي</a>
+        <a href="about.html" class="active">عن المنصة</a>
+        <span id="darkModeToggle" style="cursor:pointer;">🌙 Dark Mode</span>
+    </nav>
+</header>
+
+<section class="hero" style="background: linear-gradient(135deg,#ffcc99,#ff9966); border-radius:0 0 50% 50% / 10% 10%;">
+    <h1>عن منصة مبرمجو المستقبل</h1>
+    <p>منصة تعليمية مبتكرة لتعلم البرمجة للأطفال بطريقة ممتعة وتفاعلية مع ألعاب وأنشطة تعليمية ورسوم كرتونية.</p>
+    <img src="https://cdn-icons-png.flaticon.com/512/2922/2922506.png" alt="تعليم الأطفال" style="width:180px; margin-top:20px;">
+</section>
+
+<section class="content">
+    <h2>لماذا منصة مبرمجو المستقبل؟</h2>
+    <ul>
+        <li>تعلم البرمجة بطريقة ممتعة وبسيطة للأطفال من المرحلة الابتدائية والإعدادية.</li>
+        <li>ألعاب وأنشطة تفاعلية تساعد على فهم المفاهيم البرمجية بسرعة.</li>
+        <li>مشاريع صغيرة تساعد الطفل على تطبيق ما تعلمه.</li>
+        <li>تصميم جذاب وملون، مع شخصيات كرتونية تشجع الطفل على الاستمرار.</li>
+        <li>اختبارات تفاعلية وBadges لتحفيز الإنجاز والتقدم.</li>
+    </ul>
+
+    <h2>أهداف المنصة</h2>
+    <ol>
+        <li>تعريف الأطفال بأساسيات البرمجة بطريقة ممتعة.</li>
+        <li>تطوير مهارات التفكير المنطقي وحل المشكلات.</li>
+        <li>تشجيع الأطفال على الإبداع والتجربة العملية في البرمجة.</li>
+        <li>تقديم محتوى آمن وتعليمي مناسب للفئة العمرية.</li>
+    </ol>
+
+    <div style="text-align:center; margin-top:30px;">
+        <a href="lessons.html" class="btn">ابدأ التعلم الآن</a>
+        <a href="index.html" class="btn" style="background:#ff6600; margin-left:10px;">العودة للرئيسية</a>
+    </div>
+</section>
+
+<script>
+const toggle = document.getElementById('darkModeToggle');
+toggle.addEventListener('click',()=>{
+    document.body.classList.toggle('dark-mode');
+});
+</script>
+
+</body>
+</html>

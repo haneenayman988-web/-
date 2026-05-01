@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مبرمجو المستقبل</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{font-family:'Tajawal',sans-serif;}
+
+/* ==== روبوت ==== */
+#assistant-bot{position:fixed;left:20px;bottom:20px;cursor:pointer;z-index:9999;transition:.3s;animation:float 3s infinite ease-in-out}
+#assistant-bot:hover{transform:scale(1.12)}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+
+/* ==== شات احترافي جداً ==== */
+#chat-box{position:fixed;left:140px;bottom:20px;width:400px;height:500px;background:#ffffffcc;backdrop-filter:blur(12px);border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;z-index:9999;animation:fadeIn .35s ease}
+
+.chat-header{background:linear-gradient(135deg,#0066ff,#003e99);color:#fff;padding:14px;font-weight:bold;display:flex;align-items:center;gap:10px;font-size:16}
+#close-chat{margin-left:auto;cursor:pointer;font-size:22px;font-weight:bold;transition:.2s}
+#close-chat:hover{color:#ffcccc;transform:scale(1.2)}
+
+#chat-content{flex:1;padding:12px;overflow-y:auto;background:#f2f4f7;font-size:15px;scroll-behavior:smooth}
+
+.msg-user{background:#007bff;color:#fff;padding:10px 14px;border-radius:14px 14px 4px 14px;margin:6px 0;margin-left:auto;max-width:78%;font-size:14px;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+.msg-bot{background:#ffffff;padding:10px 14px;border-radius:14px 14px 14px 4px;margin:6px 0;max-width:78%;font-size:14px;box-shadow:0 3px 8px rgba(0,0,0,.12);border:1px solid #e6e6e6}
+
+#quick-questions{display:flex;gap:6px;padding:8px;background:#fff;border-top:1px solid #ddd;overflow-x:auto}
+#quick-questions button{padding:6px 12px;border:none;border-radius:10px;background:#0066ff;color:#fff;cursor:pointer;white-space:nowrap;font-size:13px;transition:.2s}
+#quick-questions button:hover{background:#004ecc}
+
+.input-area{padding:8px;background:#fff;border-top:1px solid #ddd}
+.input-area input{width:100%;padding:12px;border-radius:12px;border:1px solid #bbb;outline:none;font-size:14px;transition:.2s}
+.input-area input:focus{border-color:#0066ff;box-shadow:0 0 5px rgba(0,102,255,.3)}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<header>
+    <div class="logo">🤖 مبرمجو المستقبل</div>
+    <nav>
+        <a href="index.html" class="active">الرئيسية</a>
+        <a href="lessons.html">المديولات</a>
+        <a href="profile.html">ملفي</a>
+        <span id="darkModeToggle" style="cursor:pointer;">🌙 Dark Mode</span>
+    </nav>
+</header>
+<section class="hero">
+    <h1>مرحبًا بك في مبرمجو المستقبل!</h1>
+    <p>تعلم البرمجة بطريقة ممتعة وتفاعلية.</p>
+    <img src="https://cdn-icons-png.flaticon.com/512/4712/4712105.png" style="width:200px;margin-top:20px;">
+</section>
+
+<!-- الروبوت -->
+<div id="assistant-bot" title="أنا هنا لمساعدتك!"><img src="https://cdn-icons-png.flaticon.com/512/4712/4712105.png" style="width:90px"></div>
+<div id="chat-box">
+    <div class="chat-header">
+        <img src="https://cdn-icons-png.flaticon.com/512/4712/4712105.png" style="width:26px"> روبوت المساعدة
+        <span id="close-chat" style="margin-right:auto;cursor:pointer;font-size:20px;">✖️</span>
+    </div>
+    <div id="chat-content"></div>
+
+    <div id="quick-questions">
+        <button data-q="ما هو Scratch؟">ما هو Scratch؟</button>
+        <button data-q="مكونات Scratch">مكونات Scratch</button>
+        <button data-q="المفاهيم البرمجية في Scratch">المفاهيم البرمجية في Scratch</button>
+        <button data-q="أهمية تعلم Scratch">أهمية تعلم Scratch</button>
+        <button data-q="ما هو HTML؟">ما هو HTML؟</button>
+        <button data-q="ما هي المتغيرات؟">ما هي المتغيرات؟</button>
+        <button data-q="مثال على حل مشكلة">مثال على حل مشكلة</button>
+    </div>
+
+    <div class="input-area">
+        <input id="user-input" placeholder="اكتبي سؤالك…">
+    </div>
+</div>
+
+<script>
+const bot=document.getElementById("assistant-bot");
+const chat=document.getElementById("chat-box");
+bot.onclick=()=>{chat.style.display="flex"};
+document.getElementById("close-chat").onclick=()=>{chat.style.display="none"};
+
+function normalize(text){return text.replace(/أ|إ|آ/g,"ا").replace(/ة/g,"ه").trim().toLowerCase();}
+
+// قاعدة الأسئلة والأجوبة لكل الموديولات
+const faq = [
+  // Scratch - Mod5
+  {keywords:["scratch"], answer:`Scratch هو برنامج لتعليم البرمجة بطريقة مرئية وسهلة للأطفال. يستخدم الأطفال كتل برمجية ملونة لبناء مشاريعهم دون الحاجة لكتابة أكواد نصية. يساعد Scratch على تطوير التفكير المنطقي والإبداعي، مهارات حل المشكلات، وفهم أساسيات البرمجة بطريقة ممتعة.`},
+  {keywords:["مكونات scratch","components"], answer:`مكونات Scratch:
+1. المنصة (Stage): مساحة العمل التي تظهر فيها المشاريع وتتم فيها كل التفاعلات والأنشطة.
+2. الشخصيات (Sprites): الكائنات أو الشخصيات التي يمكن التحكم فيها وتحريكها داخل المشروع.
+3. الخلفيات (Backdrops): البيئة أو المشهد الذي يحدث فيه المشروع.
+4. الكتل البرمجية (Blocks): أوامر برمجية جاهزة يتم ترتيبها لتكوين البرنامج وتشمل أوامر الحركة، الصوت، المظهر، البيانات، والتحكم المنطقي.
+5. القوائم والأدوات: أدوات لتعديل الشخصيات والخلفيات، إضافة الأصوات وإنشاء الحركات.`},
+  {keywords:["المفاهيم البرمجية","concepts"], answer:`المفاهيم البرمجية في Scratch:
+1. التحكم في الحركة: تحريك الشخصيات وتغيير اتجاهها وفقًا للأوامر.
+2. الشروط (Conditionals): استخدام القرارات داخل البرنامج مثل: إذا حدث شيء معين، قم بتنفيذ أمر محدد.
+3. الحلقات (Loops): لتكرار الأوامر مرات متعددة لتنفيذ مهام متكررة.
+4. البيانات والمتغيرات (Variables): لتخزين البيانات التي يمكن تعديلها أثناء تنفيذ المشروع.
+5. التأثيرات والمظهر: تغيير لون أو شكل الشخصيات، وإضافة مؤثرات بصرية وصوتية.
+6. التفاعل مع المستخدم: استجابة المشروع لأحداث معينة مثل الضغط على الأزرار أو تحريك الفأرة.`},
+  {keywords:["اهمية تعلم scratch","importance"], answer:`أهمية تعلم Scratch للأطفال:
+الفوائد التعليمية:
+• تطوير مهارات التفكير المنطقي والتحليلي.
+• تعزيز الإبداع والخيال من خلال تصميم مشاريع رقمية.
+• تعلم مهارات حل المشكلات بطريقة ممتعة وتفاعلية.
+الفوائد البرمجية:
+• تمهيد الطريق لتعلم لغات برمجة نصية لاحقًا.
+• فهم كيفية تنظيم الأوامر وتصميم المشاريع بشكل منطقي.
+• تدريب الأطفال على التجربة والخطأ وتحسين المشاريع تدريجيًا.
+الفوائد العامة:
+• تحسين التركيز والانتباه للتفاصيل الدقيقة.
+• تدريب الأطفال على العمل المستقل واتخاذ القرارات الصحيحة.
+• تنمية مهارات التعاون عند العمل على مشاريع مشتركة.`},
+
+  // مثال موديول سابق
+  {keywords:["html"], answer:`HTML هي لغة ترميز تستخدم لإنشاء صفحات الويب. تساعد على تنظيم المحتوى وعرضه بشكل صحيح على المتصفح.`},
+  {keywords:["متغيرات","variables"], answer:`المتغيرات هي أماكن لتخزين المعلومات أثناء تنفيذ البرنامج. يمكن تغيير قيمتها حسب الحاجة.`},
+  {keywords:["حل مشكلة","example"], answer:`مثال: إذا كان الطالب لم ينجح، يمكن استخدام شرط if لتغيير سلوك البرنامج وتنفيذ إجراءات بديلة.`}
+];
+
+// الرد على المستخدم
+function reply(userText){
+  let text = normalize(userText);
+  for(let item of faq){
+    for(let k of item.keywords){
+      if(text.includes(normalize(k))){
+        return item.answer;
+      }
+    }
+  }
+  return "تمام❤️ ممكن توضحي السؤال أكتر وأنا هجاوبك بالمحتوى الكامل لكل الموديولات";
+}
+
+// إدخال المستخدم
+const input=document.getElementById("user-input");
+input.addEventListener("keypress", e=>{
+  if(e.key==="Enter"){
+    let v=input.value.trim();
+    if(!v) return;
+    const box=document.getElementById("chat-content");
+    box.innerHTML+=`<div class='msg-user'>${v}</div>`;
+    input.value="";
+    setTimeout(()=>{box.innerHTML+=`<div class='msg-bot'>${reply(v)}</div>`;box.scrollTop=box.scrollHeight;},300);
+  }
+});
+
+// ازرار جاهزة
+Array.from(document.querySelectorAll('#quick-questions button')).forEach(btn=>{
+ btn.onclick=()=>{
+   let v=btn.dataset.q;
+   const box=document.getElementById("chat-content");
+   box.innerHTML+=`<div class='msg-user'>${v}</div>`;
+   setTimeout(()=>{box.innerHTML+=`<div class='msg-bot'>${reply(v)}</div>`;box.scrollTop=box.scrollHeight;},300);
+ };
+});
+
+// Dark Mode
+document.getElementById('darkModeToggle').onclick = ()=>{ document.body.classList.toggle('dark-mode'); };
+</script>
+</body>
+</html>

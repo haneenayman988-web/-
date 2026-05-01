@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الموديول 3: البرمجة المرئية والنصية - مبرمجو المستقبل</title>
+<style>
+body { font-family:'Arial', sans-serif; background:#f4f8ff; color:#333; margin:0; padding:0; font-size:1.2em;}
+header { background: linear-gradient(135deg,#6699ff,#3366cc); padding:12px 15px; display:flex; justify-content:space-between; align-items:center; color:#fff; }
+header .logo { font-size:1.5em; font-weight:bold;}
+header nav a { color:#fff; margin-left:12px; text-decoration:none; font-weight:bold; font-size:1em; }
+header nav a.active { text-decoration:underline; }
+.hero { text-align:center; padding:35px 15px; font-size:1.4em; font-weight:bold; color:#fff; background:linear-gradient(135deg,#66b3ff,#3399ff); border-radius:0 0 50% 50% / 10% 10%;}
+
+.content { max-width:900px; margin:30px auto; padding:20px;}
+.content h2 { color:#1a73e8; margin-top:25px; border-bottom:3px solid #66b3ff; padding-bottom:10px; font-size:1.8em;}
+.card { background:linear-gradient(145deg,#e6f0ff,#d0e4ff); border-radius:25px; padding:20px; margin-bottom:25px; box-shadow:0 8px 15px rgba(0,0,0,0.15); text-align:center; transition: transform 0.3s;}
+.card img { border-radius:20px; box-shadow:0 6px 12px rgba(0,0,0,0.2); transition: transform 0.3s;}
+.card img:hover { transform: scale(1.03); }
+.card:hover { transform: translateY(-3px); }
+
+/* تكبير حجم الخط فقط للشرح داخل الكاردات */
+.card p, .card li { font-size:1.6em; line-height:2em; }
+
+.btn { display:inline-block; padding:16px 32px; margin:10px 5px; background:#ff66b2; color:#fff; font-weight:bold; text-decoration:none; border-radius:15px; transition: all 0.3s; font-size:1.2em;}
+.btn:hover { background:#ff3385; }
+.info-box { background:#fffceb; border-left:6px solid #ffd24d; padding:14px 18px; border-radius:10px; margin:12px 0; color:#5a4b00; font-size:1.5em;}
+
+@media (max-width:600px){
+  .content { padding:12px; font-size:1.1em; }
+  .hero { padding:25px 12px; font-size:1.3em; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">💻 مبرمجو المستقبل</div>
+    <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="lessons.html" class="active">الموديولات</a>
+        <a href="profile.html">ملفي</a>
+        <a href="about.html">عن المنصة</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>الموديول 3: البرمجة المرئية والنصية</h1>
+    <p>في هذا الموديول سنتعرف على البرمجة المرئية والنصية بطريقة ممتعة للأطفال مع أمثلة توضيحية.</p>
+</section>
+
+<section class="content">
+
+<!-- البرمجة المرئية -->
+<div class="card">
+<h2>البرمجة المرئية</h2>
+<p>البرمجة المرئية تجعل تعلم البرمجة ممتعًا وسهلاً للأطفال، حيث يمكنهم استخدام الواجهات الرسومية والكتل البرمجية بدلاً من كتابة النصوص.</p>
+<img src="images/notebook.png" alt="البرمجة المرئية" style="width:70%; margin-top:15px;">
+</div>
+
+<!-- البرمجة النصية -->
+<div class="card">
+<h2>البرمجة النصية</h2>
+<p>البرمجة النصية تعتمد على كتابة الأوامر بالكود مباشرة، وهي مهمة لتعلم التحكم الكامل في البرامج وإنشاء مشاريع أكثر تعقيدًا.</p>
+<img src="images/css.png" alt="البرمجة النصية" style="width:70%; margin-top:15px;">
+</div>
+
+<!-- الصورة 3.2 JPEG -->
+<div class="card">
+<img src="images/3.2.jpeg" alt="مثال البرمجة النصية" style="width:100%;">
+</div>
+
+<!-- الصورة 3 JPEG -->
+<div class="card">
+<img src="images/3.jpeg" alt="مثال إضافي" style="width:100%;">
+</div>
+
+<!-- الأزرار النهاية -->
+<div style="text-align:center; margin-top:30px;">
+    <a href="lesson3-test.html" class="btn">اذهب لاختبار الموديول 3 📝</a>
+    <a href="lessons.html" class="btn" style="background:#ff6600; margin-left:10px;">العودة للموديولات</a>
+</div>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الموديول 4: أفضل موقع تعليم البرمجة للأطفال</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body { font-family:'Arial', sans-serif; background:#f4f8ff; color:#333; margin:0; padding:0;}
+header { background: linear-gradient(135deg,#6699ff,#3366cc); padding:15px 20px; display:flex; justify-content:space-between; align-items:center; color:#fff; }
+header .logo { font-size:1.8em; font-weight:bold;}
+header nav a { color:#fff; margin-left:15px; text-decoration:none; font-weight:bold; }
+header nav a.active { text-decoration:underline; }
+.hero { text-align:center; padding:50px 20px; font-size:1.9em; font-weight:bold; color:#fff; background:linear-gradient(135deg,#66b3ff,#3399ff); border-radius:0 0 50% 50% / 10% 10%; }
+.content { max-width:900px; margin:30px auto; padding:20px;}
+.content h2 { color:#1a73e8; margin-top:25px; border-bottom:3px solid #66b3ff; padding-bottom:10px; font-size:1.8em;}
+.content p, .content li { font-size:1.6em; line-height:2em;} /* تكبير حجم خط التعريف */
+.card { background:#e6f0ff; border-radius:15px; padding:30px; margin-bottom:25px; box-shadow:0 4px 8px rgba(0,0,0,0.1);}
+.card ul { margin:0; padding-left:20px;}
+
+/* تعديل حجم الصور ليكبر بشكل فعلي */
+.card img.png-img, 
+.card img.jpeg-img {
+    display: block;
+    margin: 15px auto;
+    width: 100%;       /* تمتد بعرض العنصر الحاضن */
+    max-width: 600px;  /* أقصى عرض */
+    height: auto;      /* يحافظ على نسبة الطول للعرض */
+    border-radius: 10px;
+}
+
+.btn { display:inline-block; padding:16px 32px; margin:10px 5px; background:#ff66b2; color:#fff; font-weight:bold; text-decoration:none; border-radius:15px; transition: all 0.3s; font-size:1.2em;}
+.btn:hover { background:#ff3385; }
+.dark-mode { background:#121212; color:#f1f1f1; }
+.dark-mode header { background: linear-gradient(135deg,#555,#222);}
+.dark-mode .hero { background: linear-gradient(135deg,#444,#111);}
+.dark-mode .card { background:#1e1e1e; color:#f1f1f1;}
+.dark-mode .btn { background:#bb86fc; color:#000; }
+.info-box { background:#fffceb; border-left:6px solid #ffd24d; padding:14px 18px; border-radius:10px; margin:12px 0; color:#5a4b00; font-size:1.35em;}
+.tip-box { background:#e8fff1; border-left:6px solid #4dd39e; padding:14px 18px; border-radius:10px; margin:12px 0; color:#0b5a3a; font-size:1.35em;}
+.term-box { background:#eef5ff; border-left:6px solid #66b3ff; padding:12px 16px; border-radius:10px; margin:12px 0; color:#0a3a6b; font-size:1.35em;}
+ul { padding-left: 20px; }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">💻 مبرمجو المستقبل</div>
+    <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="lessons.html" class="active">الموديولات</a>
+        <a href="profile.html">ملفي</a>
+        <a href="about.html">عن المنصة</a>
+        <span id="darkModeToggle">🌙 Dark Mode</span>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>الموديول 4: أفضل موقع تعليم البرمجة للأطفال</h1>
+    <p>نتعرف في هذا الموديول على أفضل المواقع التعليمية للأطفال، مع نصائح اختيار الموقع المناسب والاستفادة منه.</p>
+</section>
+
+<section class="content">
+
+<!-- تعريف الموقع التعليمي -->
+<div class="card">
+<h2>الموقع التعليمي للأطفال</h2>
+<p>المواقع التعليمية للأطفال توفر بيئة ممتعة وآمنة لتعلم البرمجة، مع دروس تفاعلية تساعد الطفل على تطوير مهاراته البرمجية بطريقة سهلة وشيقة.</p>
+<img src="images/mobile-application.png" alt="التعلم عبر التطبيق" class="png-img">
+</div>
+
+<!-- الصور JPEG -->
+<div class="card">
+<img src="images/3.3.jpeg" alt="مثال تعليمي 3.3" class="jpeg-img">
+</div>
+<div class="card">
+<img src="images/4.jpg" alt="مثال تعليمي 4" class="jpeg-img">
+</div>
+<div class="card">
+<img src="images/4.2.jpg" alt="مثال تعليمي 4.2" class="jpeg-img">
+</div>
+
+<!-- المواقع المستخدمة -->
+<div class="card">
+<h2>المواقع المستخدمة</h2>
+<ul>
+<li><strong>Scratch:</strong> منصة مرئية لتعلم البرمجة بالكتل، مناسبة للأطفال من 6 سنوات فما فوق.</li>
+<li><strong>Code.org:</strong> يقدم مسارات تعليمية تفاعلية لجميع الأعمار، مع التركيز على المفاهيم الأساسية.</li>
+<li><strong>Tynker:</strong> منصة تعليمية مدفوعة تحتوي على برامج ممتعة لتعلم البرمجة بطريقة تفاعلية.</li>
+</ul>
+<div class="info-box">
+<strong>💡 مصادر:</strong> عبدالغني، محمود. أساسيات البرمجة للأطفال، حسني، أحمد. تعليم البرمجة للأطفال.
+</div>
+</div>
+
+<!-- روابط تفاعلية -->
+<div class="card">
+<h2>روابط تفاعلية للتجربة</h2>
+<ul>
+<li><a href="https://scratch.mit.edu/projects/editor/" target="_blank">Scratch – تجربة عملية مباشرة</a></li>
+<li><a href="https://studio.code.org/courses" target="_blank">Code.org – تمارين تفاعلية</a></li>
+<li><a href="https://www.tynker.com" target="_blank">Tynker – تعلم البرمجة بطريقة ممتعة</a></li>
+</ul>
+</div>
+
+<div style="text-align:center; margin-top:30px;">
+<a href="lesson4-test.html" class="btn">اذهب لاختبار الموديول 4 📝</a>
+<a href="lessons.html" class="btn" style="background:#ff6600; margin-left:10px;">العودة للموديولات</a>
+</div>
+
+</section>
+
+<script>
+const toggle = document.getElementById('darkModeToggle');
+toggle.addEventListener('click',()=>{ document.body.classList.toggle('dark-mode'); });
+</script>
+
+</body>
+</html>

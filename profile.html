@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملفي - مبرمجو المستقبل</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.progress-bar { width:100%; background:#e0e0e0; border-radius:15px; margin-bottom:15px; height:25px;}
+.progress { height:100%; background:#ff66b2; width:0%; border-radius:15px; text-align:center; color:#fff; line-height:25px; font-weight:bold;}
+.badge { display:inline-block; background:#ffcc00; padding:10px 18px; margin:5px; border-radius:10px; font-weight:bold;}
+button { padding:12px 25px; background:#ff66b2; color:#fff; border:none; border-radius:15px; font-weight:bold; cursor:pointer; transition:all 0.3s;}
+button:hover { filter:brightness(1.2);}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">🤖 مبرمجو المستقبل</div>
+    <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="lessons.html">المديولات</a>
+        <a href="profile.html" class="active">ملفي</a>
+        <a href="about.html">عن المنصة</a>
+        <span id="darkModeToggle" style="cursor:pointer;">🌙 Dark Mode</span>
+    </nav>
+</header>
+
+<section class="hero" style="background: linear-gradient(135deg,#ff99cc,#ff66aa); border-radius:0 0 50% 50% / 10% 10%;">
+    <h1>ملف الطالب الشخصي</h1>
+    <p>تابع تقدمك، اكتسب Badges، وحصل على شهادتك بعد إكمال المديولات!</p>
+    <img src="https://cdn-icons-png.flaticon.com/512/1250/1250615.png" alt="ملف الطالب" style="width:180px; margin-top:20px;">
+</section>
+
+<section class="content">
+    <h2>تقدمك في المديولات</h2>
+
+```
+<h3>المديول 1: ما هي البرمجة؟</h3>
+<div class="progress-bar">
+    <div class="progress" id="progress1">0%</div>
+</div>
+
+<h3>المديول 2: الأوامر والتعليمات</h3>
+<div class="progress-bar">
+    <div class="progress" id="progress2">0%</div>
+</div>
+
+<h3>المديول 3: التكرار (Loops)</h3>
+<div class="progress-bar">
+    <div class="progress" id="progress3">0%</div>
+</div>
+
+<h3>المديول 4: الشروط (If)</h3>
+<div class="progress-bar">
+    <div class="progress" id="progress4">0%</div>
+</div>
+
+<h3>المديول 5: برمجة الأطفال مع Scratch</h3>
+<div class="progress-bar">
+    <div class="progress" id="progress5">0%</div>
+</div>
+
+<h2>Badges المكتسبة</h2>
+<div id="badges">
+    <!-- Badges ستظهر هنا تلقائياً عند الإنجاز -->
+</div>
+
+<div style="text-align:center; margin-top:30px;">
+    <button onclick="downloadCertificate()">تحميل الشهادة 🎓</button>
+</div>
+```
+
+</section>
+
+<script>
+// Dark Mode
+const toggle = document.getElementById('darkModeToggle');
+toggle.addEventListener('click',()=>{
+    document.body.classList.toggle('dark-mode');
+});
+
+// محاكاة تقدم المديولات وBadges
+const progressValues = [80, 60, 100, 40, 0]; // مثال: نسبة إكمال المديولات
+const badges = ["المديول 1", "المديول 3"]; // مثال Badges مكتسبة
+
+for(let i=0;i<progressValues.length;i++){
+    const prog = document.getElementById(`progress${i+1}`);
+    prog.style.width = progressValues[i]+"%";
+    prog.textContent = progressValues[i]+"%";
+}
+
+const badgesContainer = document.getElementById("badges");
+badges.forEach(badge=>{
+    const span = document.createElement("span");
+    span.className = "badge";
+    span.textContent = badge;
+    badgesContainer.appendChild(span);
+});
+
+// تحميل الشهادة (محاكاة)
+function downloadCertificate(){
+    alert("🎉 مبروك! يمكنك الآن تحميل شهادتك بعد إكمال جميع المديولات.");
+}
+</script>
+
+</body>
+</html>
+
